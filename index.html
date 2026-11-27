@@ -1,114 +1,97 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Tour Virtual 360°</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" rel="stylesheet">
-  <style>
-    body, html {
-      margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif;
-    }
-    #menu {
-      position: fixed;
-      top: 0; left: 0;
-      width: 200px; height: 100%;
-      background: #1e1e1e;
-      padding-top: 20px;
-      color: white;
-      z-index: 1001;
-    }
-    #menu h2 {
-      text-align: center;
-      margin-bottom: 20px;
-      font-size: 18px;
-    }
-    #menu button {
-      display: block;
-      width: 80%;
-      margin: 10px auto;
-      padding: 10px;
-      background: #333;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    #menu button:hover {
-      background: #555;
-    }
-    #panorama {
-      margin-left: 200px;
-      width: calc(100% - 200px);
-      height: 100vh;
-    }
-  </style>
+    <meta charset="utf-8">
+    <title>Tour Virtual 360</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css"/>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif;
+        }
+        #menu {
+            position: fixed;
+            top: 0; left: 0;
+            width: 200px; height: 100%;
+            background: #333;
+            padding-top: 20px;
+            color: white;
+            z-index: 100;
+        }
+        #menu h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        #menu button {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 10px;
+            background: #555;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #menu button:hover {
+            background: #777;
+        }
+        #panorama {
+            margin-left: 200px;
+            width: calc(100% - 200px);
+            height: 100%;
+        }
+    </style>
 </head>
 <body>
 
 <div id="menu">
-  <h2>Ambientes</h2>
-  <button onclick="carregarCena('sala')">Sala</button>
-  <button onclick="carregarCena('cozinha')">Cozinha</button>
-  <button onclick="carregarCena('jardim')">Jardim</button>
+    <h2>Ambientes</h2>
+    <button onclick="carregarCena('sala')">Sala</button>
+    <button onclick="carregarCena('cozinha')">Cozinha</button>
+    <button onclick="carregarCena('jardim')">Jardim</button>
 </div>
 
 <div id="panorama"></div>
 
-
 <script>
-  const viewer = pannellum.viewer('panorama', {
-    default: {
-      firstScene: 'sala',
-      sceneFadeDuration: 1000
+const viewer = pannellum.viewer('panorama', {
+    "default": {
+        "firstScene": "sala",
+        "sceneFadeDuration": 1000
     },
-    scenes: {
-      sala: {
-        title: "Sala de Estar",
-        type: "equirectangular",
-        panorama: "R0010073_20230210104142.JPG",
-        hotSpots: [
-          {
-            pitch: 5,
-            yaw: 100,
-            type: "info",
-            text: "Sofá confortável"
-          }
-        ]
-      },
-      cozinha: {
-        title: "Cozinha",
-        type: "equirectangular",
-        panorama: "https://i.imgur.com/L5WlYvc.jpg",
-        hotSpots: [
-          {
-            pitch: 0,
-            yaw: 30,
-            type: "info",
-            text: "Geladeira moderna"
-          }
-        ]
-      },
-      jardim: {
-        title: "Jardim",
-        type: "equirectangular",
-        panorama: "https://i.imgur.com/rPqLx8B.jpg",
-        hotSpots: [
-          {
-            pitch: 0,
-            yaw: -50,
-            type: "info",
-            text: "Área de descanso"
-          }
-        ]
-      }
+    "scenes": {
+        "sala": {
+            "title": "Sala de Estar",
+            "type": "equirectangular",
+            "panorama": "R0010073_20230210104142.JPG",
+            "hotSpots": [
+                {
+                    "pitch": 5,
+                    "yaw": 100,
+                    "type": "info",
+                    "text": "Sofá confortável"
+                }
+            ]
+        },
+        "cozinha": {
+            "title": "Cozinha",
+            "type": "equirectangular",
+            "panorama": "R0010074_20230210104252.JPG"
+        },
+        "jardim": {
+            "title": "Jardim",
+            "type": "equirectangular",
+            "panorama": "R0010075_20230210104318.JPG"
+        }
     }
-  });
+});
 
-  function carregarCena(nome) {
+function carregarCena(nome) {
     viewer.loadScene(nome);
-  }
+}
 </script>
 
 </body>
